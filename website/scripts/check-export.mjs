@@ -63,7 +63,12 @@ for (const archive of archives) {
   const svgs = Object.keys(files).filter((key) => key.endsWith(".svg"));
   const linkedNames = [...html.matchAll(/href="[^"]*\/icons\/([a-z0-9-]+)\/"/g)].map((m) => m[1]);
   assert.ok(svgs.length > 0);
-  assert.deepEqual(svgs.sort(), linkedNames.map((name) => "svg/" + name + ".svg").sort(), archive);
+  assert.equal(svgs.length, linkedNames.length, archive);
+  assert.deepEqual(
+    new Set(svgs),
+    new Set(linkedNames.map((name) => "svg/" + name + ".svg")),
+    archive,
+  );
   for (const svg of svgs)
     assert.deepEqual(Buffer.from(files[svg]), await readFile("node_modules/solite-icons/" + svg));
   const example = strFromU8(files["Example.tsx"]);

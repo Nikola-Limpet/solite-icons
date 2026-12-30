@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/copy-button";
 import { packs } from "@/lib/packs";
 import { basePath, exampleCode, pageMetadata, siteUrl } from "@/lib/icon-pages";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { readonly params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return packs.map(({ slug }) => ({ slug }));

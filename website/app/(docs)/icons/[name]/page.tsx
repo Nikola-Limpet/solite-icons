@@ -7,7 +7,7 @@ import { Glyph, IconLinks, PackLinks, SpecimenNav } from "@/components/icon-spec
 import { iconVersion } from "@/lib/collection";
 import { basePath, iconNames, iconDetails, siteUrl, pageMetadata } from "@/lib/icon-pages";
 
-type Props = { params: Promise<{ name: string }> };
+type Props = { readonly params: Promise<{ name: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return iconNames.map((name) => ({ name }));

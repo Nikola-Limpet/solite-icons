@@ -11,9 +11,9 @@ export function Glyph({
   size = 28,
   color = "currentColor",
 }: {
-  name: SoliteIconName;
-  size?: number;
-  color?: string;
+  readonly name: SoliteIconName;
+  readonly size?: number;
+  readonly color?: string;
 }) {
   return (
     <svg
@@ -28,12 +28,14 @@ export function Glyph({
       aria-hidden="true"
       focusable="false"
     >
-      {icons[name].map(([tag, props], index) => createElement(tag, { ...props, key: index }))}
+      {icons[name].map(([tag, props]) =>
+        createElement(tag, { ...props, key: tag + JSON.stringify(props) }),
+      )}
     </svg>
   );
 }
 
-export function IconLinks({ names }: { names: SoliteIconName[] }) {
+export function IconLinks({ names }: { readonly names: readonly SoliteIconName[] }) {
   return (
     <ul className="specimen-links">
       {names.map((name) => (
@@ -48,7 +50,7 @@ export function IconLinks({ names }: { names: SoliteIconName[] }) {
   );
 }
 
-export function PackLinks({ items }: { items: Pack[] }) {
+export function PackLinks({ items }: { readonly items: readonly Pack[] }) {
   return (
     <div className="pack-list not-prose">
       {items.map((pack) => (
@@ -97,7 +99,7 @@ export function IconDirectory() {
   );
 }
 
-export function SpecimenNav({ section }: { section: "packs" | "icons" }) {
+export function SpecimenNav({ section }: { readonly section: "packs" | "icons" }) {
   return (
     <nav className="specimen-nav" aria-label="Collection links">
       <Link href={section === "packs" ? "/packs/" : "/icons/"}>
