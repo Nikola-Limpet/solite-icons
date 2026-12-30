@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsPage } from "fumadocs-ui/page";
 import { Glyph, IconLinks, PackLinks, SpecimenNav } from "@/components/icon-specimen";
+import { openDiagram } from "@/lib/diagram-links";
 import { CopyButton } from "@/components/copy-button";
 import { packs } from "@/lib/packs";
 import { basePath, exampleCode, pageMetadata, siteUrl } from "@/lib/icon-pages";
@@ -52,6 +53,14 @@ export default async function Page(props: Props) {
           >
             Iconify JSON
           </a>
+          <a
+            href={openDiagram("solite-" + pack.slug)}
+            target="_blank"
+            rel="noreferrer"
+            className="solite-button"
+          >
+            Open in draw.io <Glyph name="external-link" size={14} />
+          </a>
           <CopyButton text={siteUrl("/packs/" + pack.slug + "/")} label="Copy link" />
           <span>
             {pack.icons.length} SVGs · React example · <Link href="/license/">MIT license</Link>
@@ -85,8 +94,9 @@ export default async function Page(props: Props) {
             </pre>
           </div>
           <p className="specimen-note">
-            <Link href="/installation/">Install solite-icons</Link> to use the React example. The
-            SVG files work on their own. For Vue, Svelte or React,{" "}
+            <a href={basePath + "/builder/#icons=" + pack.icons.join(",")}>Customize this pack</a>{" "}
+            for CSS and plain HTML. <Link href="/installation/">Install solite-icons</Link> to use
+            the React example. The SVG files work on their own. For Vue, Svelte or React,{" "}
             <Link href="/iconify/">load this pack in Iconify</Link>.
           </p>
         </section>

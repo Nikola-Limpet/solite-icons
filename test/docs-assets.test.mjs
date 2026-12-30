@@ -17,10 +17,17 @@ test("docs asset sync removes icons absent from the installed release and preser
       mkdir(join(packageRoot, "svg"), { recursive: true }),
       mkdir(join(publicDir, "brand"), { recursive: true }),
     ]);
-    for (const file of ["sync-assets.mjs", "iconify.mjs"]) {
+    for (const file of ["sync-assets.mjs", "iconify.mjs", "diagrams.mjs"]) {
       await copyFile(new URL("../website/scripts/" + file, import.meta.url), join(scripts, file));
     }
+    for (const file of ["icon-labels.mjs", "icon-format.mjs"]) {
+      await copyFile(
+        new URL("../website/lib/" + file, import.meta.url),
+        join(directory, "lib", file),
+      );
+    }
     await writeFile(join(directory, "lib/pack-catalog.json"), "[]");
+    await writeFile(join(directory, "lib/diagram-flows.json"), "[]");
     await writeFile(join(packageRoot, "LICENSE"), "sample license");
     const manifest = (names) =>
       JSON.stringify({
@@ -44,7 +51,9 @@ test("docs asset sync removes icons absent from the installed release and preser
       execFileSync(process.execPath, [join(scripts, "sync-assets.mjs")], { cwd: directory });
     const iconSet = async () =>
       JSON.parse(await readFile(join(publicDir, "iconify/solite.json"), "utf8"));
+    const library = () => readFile(join(publicDir, "diagrams/solite-icons.xml"), "utf8");
     sync();
+    assert.match(await library(), /"title":"Ear"/);
     assert.deepEqual(Object.keys((await iconSet()).icons), ["home", "ear"]);
     assert.deepEqual((await readdir(join(publicDir, "svg"))).sort(), ["ear.svg", "home.svg"]);
     await rm(join(packageRoot, "svg/ear.svg"));
@@ -52,6 +61,8 @@ test("docs asset sync removes icons absent from the installed release and preser
     await writeFile(join(packageRoot, "manifest.json"), manifest(["home"]));
     sync();
     assert.deepEqual(Object.keys((await iconSet()).icons), ["home"]);
+    assert.doesNotMatch(await library(), /"title":"Ear"/);
+    assert.match(await library(), /"title":"Home"/);
     assert.deepEqual(await readdir(join(publicDir, "svg")), ["home.svg"]);
     assert.equal(await readFile(join(publicDir, "brand/logo.svg"), "utf8"), "keep brand");
     assert.equal(await readFile(join(publicDir, "sprite.svg"), "utf8"), "published sprite");

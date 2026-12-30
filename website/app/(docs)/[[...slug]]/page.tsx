@@ -33,5 +33,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     page.url.replace(/\/?$/, "/"),
     slug?.length ? page.data.title : "Solite Icons · Open-source outline icons for React and SVG",
     page.data.description ?? "",
+    slug?.[0] === "builder" || slug?.[0] === "diagrams" ? slug[0] : undefined,
   );
 }

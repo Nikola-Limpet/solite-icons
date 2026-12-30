@@ -1,7 +1,7 @@
 import type { SoliteIconName } from "solite-icons/data";
 import { Glyph } from "./icon-specimen";
 
-export function shareCard(title: string, names: SoliteIconName[]) {
+export function shareCard(title: string, names: SoliteIconName[], caption?: string) {
   const pack = names.length > 1;
   return (
     <div
@@ -32,7 +32,7 @@ export function shareCard(title: string, names: SoliteIconName[]) {
           {title}
         </div>
         <div style={{ fontSize: 31, color: "#465572" }}>
-          {pack ? names.length + " SVGs · React · MIT" : "SVG · React · MIT"}
+          {caption ?? (pack ? names.length + " SVGs · React · MIT" : "SVG · React · MIT")}
         </div>
       </div>
       <div

@@ -1,3 +1,4 @@
+import { checkBuilder, checkDiagrams } from "./check-downloads.mjs";
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
@@ -53,6 +54,7 @@ for (const { name, component } of manifest.icons) {
   assert.ok(directory.includes('href="' + base + path + '"'), "Missing link for " + name);
   const html = await checkPage(path, "icon-" + name);
   assert.ok(html.includes('href="' + base + '/iconify/"'));
+  assert.ok(html.includes('href="' + base + "/builder/#icons=" + name + '"'));
   const svg = (await text("svg/" + name + ".svg")).trim();
   const group = collection.icons[name].body;
   const start =
@@ -67,6 +69,12 @@ for (const { name, component } of manifest.icons) {
 
 const license = await readFile("node_modules/solite-icons/LICENSE", "utf8");
 assert.equal(await text("iconify/license.txt"), license);
+const builder = await checkPage("/builder/", "builder");
+assert.ok(builder.includes("Download ZIP"));
+await checkBuilder(collection, license, absolute("/builder/"));
+const diagrams = await checkPage("/diagrams/", "diagrams");
+assert.ok(diagrams.includes('href="' + base + '/starters/solite-mermaid.zip"'));
+await checkDiagrams(collection, license, diagrams, absolute);
 const checkout = await text("checkout/index.html");
 assert.ok(urls.includes(absolute("/checkout/")));
 const encoded = checkout.match(/href="data:text\/html;base64,([A-Za-z0-9+/=]+)"/)?.[1];

@@ -22,7 +22,11 @@ npx shadcn@latest add https://solite-icons.nikola33.dev/r/solite-payments.json
 
 [Try the offline café checkout](https://solite-icons.nikola33.dev/checkout/) to see the receipt, Cambodian riel and payment states together. The example is a single HTML file with all seven SVGs and the MIT license included.
 
+**Diagrams** · [Open a retail flowchart in draw.io or Mermaid](https://solite-icons.nikola33.dev/diagrams/). Edit a checkout, refund, café order, delivery or QR payment. The [draw.io library](https://solite-icons.nikola33.dev/diagrams/solite-icons.xml) includes the icons as embedded, recolorable SVGs.
+
 ## Free SVG packs
+
+[Build a custom pack](https://solite-icons.nikola33.dev/builder/) or [edit a checkout example](https://solite-icons.nikola33.dev/builder/#icons=cash-register,credit-card,receipt). The ZIP includes only your selected SVGs, a stylesheet, an HTML preview, local Iconify JSON and the MIT license. Share the selection with a teammate using **Copy pack link**.
 
 Start with a set of 12 matching icons. Each ZIP includes the SVGs, a React example and the MIT license.
 

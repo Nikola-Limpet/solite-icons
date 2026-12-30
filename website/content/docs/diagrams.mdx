@@ -1,0 +1,38 @@
+---
+title: Retail flowcharts for draw.io and Mermaid
+description: Map a card checkout, cash refund, café order, stock delivery or QR payment. Each example includes editable labels, connectors and Solite icons.
+icon: shuffle
+---
+
+<DiagramGuide />
+
+**Open in draw.io** loads the selected example and the Solite library together. Drag an icon from the sidebar, double-click to change its label, or select the icon and change **Line .outline** in the Style panel. Save your diagram to your device.
+
+## Add the library to draw.io
+
+<DiagramLibrary />
+
+For an existing diagram, choose **File → Open Library from → URL** and paste the library URL. To work offline, download the XML first and open it from **Device** in draw.io Desktop. The SVGs are embedded in the library.
+
+## Render Mermaid diagrams locally
+
+<MermaidStarter />
+
+The ZIP includes all five flowcharts and the [local Iconify collection](/iconify/). Unzip it, open a terminal in the folder with `package.json` and use Node.js 22 or later.
+
+```sh
+npm install
+npm run build
+```
+
+Open `svg/checkout.svg` to see the result. Change `solite:credit-card` to `solite:wallet` in `flows/checkout.mmd` and rebuild to try a different payment method.
+
+The starter registers Solite with [Mermaid’s icons plugin](https://mermaid.ai/open-source/config/plugins.html). A host that renders Mermaid code blocks may lack this custom pack. In a GitHub README, commit the generated SVG and use a regular Markdown image with a description of the outcome.
+
+```md
+![A card payment leads to a receipt on approval or another attempt on decline.](./svg/checkout.svg)
+```
+
+## Use the same icons in your product
+
+[Browse the SVGs](/icons/), [install the React payment picker](/payment-methods/) or [get a 12-icon pack](/packs/). Keep the [MIT license](/license/) with redistributed copies.

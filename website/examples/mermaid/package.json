@@ -1,0 +1,17 @@
+{
+  "name": "solite-mermaid",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node render.mjs"
+  },
+  "dependencies": {
+    "@mermaid-js/plugin-icons": "13.0.0",
+    "mermaid": "13.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

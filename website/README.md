@@ -137,3 +137,9 @@ npx oxfmt --write website/public/r
 The docs page, source view and starter archive all read the built registry item. The source test checks the item against the root component. The starter uses the released package even in a candidate docs build. Its project files are in `examples/payment-starter`. The export step adds the payment component and license when assembling the ZIP. Extract the ZIP into an empty directory before running `npm install` and `npm run build`.
 
 The starter uses shadcn/ui’s Base UI Nova preset. Keep its license with the primitives. The two payment preview PNGs in `public/examples` show the installed picker with Card selected, order #024 and a pending badge inside a 480px wide container with 24px padding, rendered at twice that resolution.
+
+## Custom downloads and diagrams
+
+The pack builder reads the installed release’s generated Iconify data and MIT notice. Only known names from the URL fragment enter an archive. The browser creates the ZIP locally. Its HTML preview and embedded CSS masks should work when opened from disk.
+
+The same build step writes the draw.io libraries and editable diagrams to `public/diagrams/`. The static route `/starters/solite-mermaid.zip` bundles the diagrams with the local icons, renderer and license. Edit the workflow names, labels and icon choices in `lib/diagram-flows.json`. Test the downloaded ZIP by running `npm install` and `npm run build` in an empty extraction directory with Node.js 22 or later. The diagram dependencies stay outside the site bundle.

@@ -1,3 +1,4 @@
+import { humanName } from "./icon-labels.mjs";
 import type { Metadata } from "next";
 import manifest from "solite-icons/manifest.json";
 import type { SoliteIconName } from "solite-icons/data";
@@ -12,29 +13,7 @@ export function component(name: SoliteIconName) {
   return byName.get(name)!.component;
 }
 
-const words: Record<string, string> = {
-  qr: "QR",
-  id: "ID",
-  usb: "USB",
-  wifi: "Wi-Fi",
-  api: "API",
-  css: "CSS",
-  html: "HTML",
-  pdf: "PDF",
-  svg: "SVG",
-  cpu: "CPU",
-  gps: "GPS",
-  ai: "AI",
-  tv: "TV",
-};
-export function humanName(name: string) {
-  if (name === "riel") return "Cambodian riel";
-  const label = name
-    .split("-")
-    .map((word) => words[word] ?? word)
-    .join(" ");
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
+export { humanName };
 
 export function iconDetails(name: string) {
   if (!byName.has(name)) return;

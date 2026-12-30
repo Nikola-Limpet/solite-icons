@@ -86,6 +86,7 @@ export default async function Page({ params }: Props) {
               </pre>
             </div>
             <p className="specimen-note">
+              <a href={basePath + "/builder/#icons=" + id}>Start a CSS pack with this icon</a> ·{" "}
               <Link href="/installation/">Install the package</Link> ·{" "}
               <Link href="/accessibility/">Label an icon button</Link>
             </p>
