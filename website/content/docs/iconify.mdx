@@ -1,0 +1,23 @@
+---
+title: Solite Icons for Iconify
+description: Download a local Iconify JSON collection for React, Vue or Svelte. Choose the full set or a smaller pack and copy a working example.
+icon: package
+---
+
+<IconifyDownloads />
+
+## How the local collection works
+
+The example registers your downloaded JSON with `addCollection`. The name `solite:cash-register` then resolves to a drawing inside your app. You can build and serve the example without contacting an icon service at runtime.
+
+Use a name from the file you downloaded. The [payments pack](/packs/payments/) includes `solite:riel`, for example, and the [restaurant pack](/packs/restaurant/) includes `solite:coffee`. A missing name can trigger a request to the Iconify API. [Browse the catalog](/icons/) for names.
+
+## Keep the bundle small
+
+Registering a file brings every icon in that file into your app. Use one of the 12-icon packs if it covers your screen. For a single React icon, a [named import](/react/) lets your bundler leave unused drawings out. For plain HTML, download a [single SVG](/svg/) instead.
+
+## About these files
+
+Every icon uses a 24 × 24 grid and inherits the surrounding text color. The example includes a visible text label so the adjacent icon can be hidden from assistive technology. Read the [accessibility guide](/accessibility/) for icon-only controls.
+
+These are custom collections generated from the same [MIT-licensed SVGs](/license/) as the catalog. Load the local JSON before using names with the `solite:` prefix.

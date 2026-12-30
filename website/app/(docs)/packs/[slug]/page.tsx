@@ -45,6 +45,13 @@ export default async function Page(props: Props) {
             <Glyph name="download" size={16} />
             Download ZIP
           </a>
+          <a
+            href={basePath + "/iconify/solite-" + pack.slug + ".json"}
+            download
+            className="solite-button"
+          >
+            Iconify JSON
+          </a>
           <CopyButton text={siteUrl("/packs/" + pack.slug + "/")} label="Copy link" />
           <span>
             {pack.icons.length} SVGs · React example · <Link href="/license/">MIT license</Link>
@@ -73,7 +80,8 @@ export default async function Page(props: Props) {
           </div>
           <p className="specimen-note">
             <Link href="/installation/">Install solite-icons</Link> to use the React example. The
-            SVG files work on their own.
+            SVG files work on their own. For Vue, Svelte or React,{" "}
+            <Link href="/iconify/">load this pack in Iconify</Link>.
           </p>
         </section>
         <section>

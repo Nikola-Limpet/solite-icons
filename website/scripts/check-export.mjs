@@ -32,11 +32,32 @@ async function checkPage(path, card) {
   return html;
 }
 
+const setup = await text("iconify/index.html");
+assert.ok(urls.includes(absolute("/iconify/")));
+assert.ok(setup.includes('href="' + base + '/iconify/solite.json"'));
+const collection = JSON.parse(await text("iconify/solite.json"));
+assert.equal(collection.prefix, "solite");
+assert.equal(collection.info.version, manifest.version);
+assert.equal(collection.info.license.spdx, "MIT");
+assert.equal(collection.width, 24);
+assert.equal(collection.height, 24);
+assert.deepEqual(collection.categories, manifest.categories);
+assert.deepEqual(
+  Object.keys(collection.icons),
+  manifest.icons.map(({ name }) => name),
+);
+
 const directory = await text("icons/index.html");
 for (const { name, component } of manifest.icons) {
   const path = "/icons/" + name + "/";
   assert.ok(directory.includes('href="' + base + path + '"'), "Missing link for " + name);
   const html = await checkPage(path, "icon-" + name);
+  assert.ok(html.includes('href="' + base + '/iconify/"'));
+  const svg = (await text("svg/" + name + ".svg")).trim();
+  const group = collection.icons[name].body;
+  const start =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ';
+  assert.equal(group.replace(/^<g /, start).replace(/<\/g>$/, "</svg>"), svg, name);
   assert.ok(html.includes("import { " + component + " }"), "Wrong React example for " + name);
   assert.ok(
     html.includes('href="' + base + "/svg/" + name + '.svg"'),
@@ -45,6 +66,7 @@ for (const { name, component } of manifest.icons) {
 }
 
 const license = await readFile("node_modules/solite-icons/LICENSE", "utf8");
+assert.equal(await text("iconify/license.txt"), license);
 const checkout = await text("checkout/index.html");
 assert.ok(urls.includes(absolute("/checkout/")));
 const encoded = checkout.match(/href="data:text\/html;base64,([A-Za-z0-9+/=]+)"/)?.[1];
@@ -95,6 +117,11 @@ for (const archive of archives) {
   assert.ok(strFromU8(files["README.txt"]).includes(absolute(path)));
   const svgs = Object.keys(files).filter((key) => key.endsWith(".svg"));
   const linkedNames = [...html.matchAll(/href="[^"]*\/icons\/([a-z0-9-]+)\/"/g)].map((m) => m[1]);
+  const jsonFile = "iconify/solite-" + slug + ".json";
+  const subset = JSON.parse(await text(jsonFile));
+  assert.ok(html.includes('href="' + base + "/" + jsonFile + '"'));
+  assert.deepEqual(Object.keys(subset.icons), linkedNames);
+  for (const name of linkedNames) assert.deepEqual(subset.icons[name], collection.icons[name]);
   assert.ok(svgs.length > 0);
   assert.equal(svgs.length, linkedNames.length, archive);
   assert.deepEqual(

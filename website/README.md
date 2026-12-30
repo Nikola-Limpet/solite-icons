@@ -117,3 +117,9 @@ Define a pack in `lib/pack-catalog.json` with a unique slug, short use case, sel
 ## Checkout example
 
 The documentation at `/checkout/` previews the same file it offers for download. At build time, `lib/checkout.ts` replaces icon placeholders in `examples/checkout.html` with the SVGs from the installed package and adds its MIT license. The page embeds the resulting HTML in the preview and the download link so both work on hosts that rewrite HTML filenames. Keep the file independent of external scripts, fonts and images. The export check compares the drawings against the current release.
+
+## Iconify collections
+
+The asset sync step generates `public/iconify/solite.json` and one JSON file per pack from the installed package. Keep the full collection and subsets on the same `solite` prefix. Use the files as local collections with Iconify. The export check reconstructs each SVG from its JSON body and verifies the license and pack membership. The release being served comes from the website lockfile.
+
+Production builds can set `INDEXNOW_KEY` to a site-specific 32-character lowercase hex string. The build places its plain-text verification file at the root of the host. Keep the value outside Git. Builds do not send any search submissions.

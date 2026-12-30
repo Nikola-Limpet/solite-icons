@@ -89,6 +89,10 @@ export default async function Page({ params }: Props) {
               <Link href="/installation/">Install the package</Link> ·{" "}
               <Link href="/accessibility/">Label an icon button</Link>
             </p>
+            <p className="specimen-note">
+              <Link href="/iconify/">Load the local Iconify collection</Link> to use{" "}
+              <code>solite:{id}</code> in Vue, Svelte or React.
+            </p>
           </div>
         </div>
         <section>

@@ -378,3 +378,75 @@
     grid-template-columns: min(30%, 100px) minmax(0, 1fr);
   }
 }
+
+.solite-setup {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  --line: var(--color-fd-border);
+}
+.solite-setup :is(label, strong) {
+  font-size: 14px;
+  font-weight: 600;
+}
+.setup-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(124px, 1fr);
+  gap: 12px;
+}
+.setup-choices select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  font: inherit;
+  font-weight: 450;
+  color: var(--color-fd-foreground);
+  background-color: var(--color-fd-background);
+  border: 1px solid var(--color-fd-border);
+  padding-inline: 12px;
+  border-radius: 7px;
+  margin-top: 6px;
+}
+.setup-sample {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  padding: 26px 10px;
+  border-radius: 10px;
+  color: var(--color-fd-primary);
+  background: var(--color-fd-secondary);
+}
+.setup-download,
+.setup-install {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.solite-setup p {
+  font-size: 14px;
+  color: var(--color-fd-muted-foreground);
+  overflow-wrap: anywhere;
+}
+.solite-setup p code {
+  color: var(--color-fd-foreground);
+  font-size: 13px;
+}
+.setup-install {
+  padding: 10px 12px 10px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--color-fd-muted);
+  justify-content: space-between;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .setup-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setup-choices select {
+    font-size: 16px;
+  }
+}
