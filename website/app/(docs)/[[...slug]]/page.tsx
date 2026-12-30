@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/icon-pages";
 import { notFound } from "next/navigation";
 import { DocsPage, DocsBody, DocsTitle, DocsDescription } from "fumadocs-ui/page";
 import { source } from "@/lib/source";
@@ -28,10 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const { slug } = await params;
   const page = source.getPage(slug);
   if (!page) notFound();
-  return {
-    title: slug?.length
-      ? page.data.title
-      : { absolute: "Solite Icons · Open-source outline icons for React and SVG" },
-    description: page.data.description,
-  };
+  return pageMetadata(
+    page.url.replace(/\/?$/, "/"),
+    slug?.length ? page.data.title : "Solite Icons · Open-source outline icons for React and SVG",
+    page.data.description ?? "",
+    slug?.[0] === "builder" || slug?.[0] === "diagrams" ? slug[0] : undefined,
+  );
 }

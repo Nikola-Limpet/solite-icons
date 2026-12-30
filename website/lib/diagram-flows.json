@@ -1,0 +1,122 @@
+[
+  {
+    "id": "checkout",
+    "title": "Card checkout",
+    "steps": [
+      {
+        "icon": "barcode",
+        "label": "Scan items"
+      },
+      {
+        "icon": "credit-card",
+        "label": "Take payment"
+      },
+      {
+        "icon": "printer",
+        "label": "Print receipt",
+        "branch": "Approved"
+      },
+      {
+        "icon": "payment-failed",
+        "label": "Try again",
+        "branch": "Declined"
+      }
+    ]
+  },
+  {
+    "id": "refund",
+    "title": "Cash refund",
+    "steps": [
+      {
+        "icon": "order-history",
+        "label": "Find order"
+      },
+      {
+        "icon": "receipt-check",
+        "label": "Check return"
+      },
+      {
+        "icon": "cash-out",
+        "label": "Issue refund",
+        "branch": "Eligible"
+      },
+      {
+        "icon": "order-cancel",
+        "label": "Decline return",
+        "branch": "Ineligible"
+      }
+    ]
+  },
+  {
+    "id": "cafe",
+    "title": "Café order",
+    "steps": [
+      {
+        "icon": "order",
+        "label": "Take order"
+      },
+      {
+        "icon": "chef-hat",
+        "label": "Prepare food"
+      },
+      {
+        "icon": "table",
+        "label": "Serve table",
+        "branch": "Dine in"
+      },
+      {
+        "icon": "pickup",
+        "label": "Hand off bag",
+        "branch": "Takeaway"
+      }
+    ]
+  },
+  {
+    "id": "inventory",
+    "title": "Stock delivery",
+    "steps": [
+      {
+        "icon": "truck",
+        "label": "Receive goods"
+      },
+      {
+        "icon": "scanner",
+        "label": "Check quantity"
+      },
+      {
+        "icon": "package-add",
+        "label": "Add to stock",
+        "branch": "Matches"
+      },
+      {
+        "icon": "alert-triangle",
+        "label": "Report shortage",
+        "branch": "Short"
+      }
+    ]
+  },
+  {
+    "id": "qr",
+    "title": "QR payment",
+    "steps": [
+      {
+        "icon": "qr-code",
+        "label": "Scan QR code"
+      },
+      {
+        "icon": "payment-pending",
+        "label": "Check status"
+      },
+      {
+        "icon": "payment-check",
+        "label": "Mark paid",
+        "branch": "Confirmed"
+      },
+      {
+        "icon": "clock",
+        "label": "Wait for reply",
+        "branch": "Pending"
+      }
+    ]
+  }
+]

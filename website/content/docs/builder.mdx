@@ -1,0 +1,26 @@
+---
+title: Build a custom SVG icon pack
+description: Pick just the icons your project needs. Share your selection or download a ZIP with SVGs, CSS, an offline HTML example and a local Iconify collection.
+icon: grid
+full: true
+---
+
+<PackBuilder />
+
+## Use the pack without a build step
+
+Unzip the download and open `index.html`. It shows each selected icon and its HTML. Copy `solite.css` next to your own HTML file, then add this line inside the page head.
+
+```html
+<link rel="stylesheet" href="./solite.css" />
+```
+
+Copy a snippet into your page. The CSS draws the icon at the surrounding font size and text color. Keep the text label or [give an icon-only button an accessible name](/accessibility/). If your site blocks data URLs, copy the files from `svg/` instead.
+
+## Use the drawings in other tools
+
+- **Design** — Drag a file from `svg/` into your design editor.
+- **Vue, Svelte or React** — Use the included `solite.json` with [Iconify’s local collection setup](/iconify/). Use only names you selected.
+- **Plain SVG** — [Inline the file](/svg/) when the icon should inherit the text color.
+
+The ZIP is built in your browser. A pack link contains the selected icon names and opens this builder, so a teammate can edit the set. Keep the included [MIT notice](/license/) with redistributed copies.
