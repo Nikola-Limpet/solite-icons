@@ -1,4 +1,5 @@
 import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { unzipSync, strFromU8 } from "fflate";
 
@@ -44,12 +45,18 @@ for (const { name, component } of manifest.icons) {
 }
 
 const license = await readFile("node_modules/solite-icons/LICENSE", "utf8");
-const receipt = await text("examples/checkout.html");
 const checkout = await text("checkout/index.html");
 assert.ok(urls.includes(absolute("/checkout/")));
-assert.ok(checkout.includes('href="' + base + '/examples/checkout.html"'));
-assert.ok(checkout.includes('src="' + base + '/examples/checkout.html"'));
+const encoded = checkout.match(/href="data:text\/html;base64,([A-Za-z0-9+/=]+)"/)?.[1];
+assert.ok(encoded, "Missing offline checkout download");
+assert.match(checkout, /<iframe[^>]*srcDoc=/i);
+const receipt = Buffer.from(encoded, "base64").toString("utf8");
+const style = receipt.split("<style>")[1]?.split("</style>")[0];
+assert.ok(style);
+const hash = createHash("sha256").update(style).digest("base64");
+assert.ok(receipt.includes("style-src 'sha256-" + hash + "'"));
 assert.ok(receipt.includes(license));
+assert.doesNotMatch(receipt, /unsafe-inline/);
 assert.ok(receipt.includes("Solite Icons v" + manifest.version));
 assert.doesNotMatch(
   receipt,

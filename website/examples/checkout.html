@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'"
+      content="default-src 'none'; style-src 'sha256-__STYLE_HASH__'; base-uri 'none'; form-action 'none'"
     />
     <title>Café checkout example · Solite Icons</title>
     <!-- license -->
@@ -226,11 +226,11 @@
           <span class="item">{{bread}} Butter toast</span><span>4,000 KHR</span>
         </div>
         <div class="row total"><span class="item">{{riel}} Total</span><span>12,000 KHR</span></div>
-        <div role="status" aria-atomic="true">
-          <p class="state pending">{{payment-pending}} Waiting for payment</p>
-          <p class="state paid">{{payment-check}} Payment received</p>
-          <p class="state failed">{{payment-failed}} Payment failed</p>
-        </div>
+        <output aria-atomic="true">
+          <span class="state pending">{{payment-pending}} Waiting for payment</span>
+          <span class="state paid">{{payment-check}} Payment received</span>
+          <span class="state failed">{{payment-failed}} Payment failed</span>
+        </output>
       </article>
       <footer>Solite Icons · Demo only · No payments are processed</footer>
     </main>

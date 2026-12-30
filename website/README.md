@@ -116,4 +116,4 @@ Define a pack in `lib/pack-catalog.json` with a unique slug, short use case, sel
 
 ## Checkout example
 
-The documentation at `/checkout/` previews the same file it offers for download. The static route at `app/examples/checkout.html/route.ts` replaces icon placeholders in `examples/checkout.html` with the SVGs from the installed package and adds its MIT license. Keep the file independent of external scripts, fonts and images. The export check compares the drawings against the current release.
+The documentation at `/checkout/` previews the same file it offers for download. At build time, `lib/checkout.ts` replaces icon placeholders in `examples/checkout.html` with the SVGs from the installed package and adds its MIT license. The page embeds the resulting HTML in the preview and the download link so both work on hosts that rewrite HTML filenames. Keep the file independent of external scripts, fonts and images. The export check compares the drawings against the current release.
