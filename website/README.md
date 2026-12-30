@@ -107,3 +107,9 @@ The approved S mark was developed with the built-in ImageGen tool. Historical te
 `DESIGN.md` at the repository root records the blue drawing-specimen identity. The README uses an absolute logo URL so the image also resolves on npm without depending on a local package asset.
 
 The root metadata prefixes favicon and sharing-image paths with `DOCS_BASE_PATH`. For an alternate host, set `DOCS_SITE_URL` as well, for example `DOCS_SITE_URL=https://nikola-limpet.github.io DOCS_BASE_PATH=/solite-icons npm --prefix website run build`.
+
+## Static icon pages and packs
+
+The docs export a page at `/icons/<name>/` for every icon in the installed manifest. Keep the icon directory, SVG downloads, React examples and sharing images on that same version. The build also generates `sitemap.xml` and `robots.txt`. Use `DOCS_SITE_URL` for the origin and `DOCS_BASE_PATH` for the optional subdirectory.
+
+Define a pack in `lib/packs.ts` with a unique slug, short use case, selection of published icons and a labeled example. The pack list, related links, share image and ZIP use that definition. Each ZIP contains the original SVGs, a React example, a readme and the installed MIT license. To check a static export after building, run `npm --prefix website run check:export` from the repository root with the same environment variables used for the build.

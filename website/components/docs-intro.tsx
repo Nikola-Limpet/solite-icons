@@ -34,6 +34,9 @@ export function DocsIntro() {
         <Link href="/icons" className="solite-button solite-button-primary">
           Browse all icons <ArrowRightIcon size={17} />
         </Link>
+        <Link href="/packs/" className="solite-button">
+          Free SVG packs
+        </Link>
         <a href="https://github.com/Nikola-Limpet/solite-icons" className="solite-button">
           <CodeIcon size={17} /> View source
         </a>

@@ -1,0 +1,85 @@
+import { strict as assert } from "node:assert";
+import { readFile, readdir } from "node:fs/promises";
+import { unzipSync, strFromU8 } from "fflate";
+
+const base = process.env.DOCS_BASE_PATH || "";
+const origin = process.env.DOCS_SITE_URL || "https://solite-icons.nikola33.dev";
+const absolute = (path) => new URL(base + path, origin).href;
+const text = (name) => readFile("out/" + name, "utf8");
+const manifest = JSON.parse(await text("manifest.json"));
+const sitemap = await text("sitemap.xml");
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
+assert.ok((await text("robots.txt")).includes("Sitemap: " + absolute("/sitemap.xml")));
+
+async function checkPage(path, card) {
+  assert.ok(urls.includes(absolute(path)), "Missing sitemap entry for " + path);
+  const html = await text(path.slice(1) + "index.html");
+  assert.ok(
+    html.includes('rel="canonical" href="' + absolute(path) + '"'),
+    "Wrong canonical for " + path,
+  );
+  const image = "/cards/" + card + ".png";
+  assert.ok(
+    html.includes('property="og:image" content="' + absolute(image) + '"'),
+    "Wrong preview for " + path,
+  );
+  const png = await readFile("out" + image);
+  assert.equal(png.toString("ascii", 1, 4), "PNG");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  return html;
+}
+
+const directory = await text("icons/index.html");
+for (const { name, component } of manifest.icons) {
+  const path = "/icons/" + name + "/";
+  assert.ok(directory.includes('href="' + base + path + '"'), "Missing link for " + name);
+  const html = await checkPage(path, "icon-" + name);
+  assert.ok(html.includes("import { " + component + " }"), "Wrong React example for " + name);
+  assert.ok(
+    html.includes('href="' + base + "/svg/" + name + '.svg"'),
+    "Wrong download for " + name,
+  );
+}
+
+const license = await readFile("node_modules/solite-icons/LICENSE", "utf8");
+const archives = await readdir("out/downloads");
+const index = await text("packs/index.html");
+const packLinks = new Set(
+  [...index.matchAll(/href="[^"]*\/packs\/([a-z-]+)\/"/g)].map((m) => m[1]),
+);
+assert.ok(archives.length > 0);
+assert.equal(archives.length, packLinks.size, "An archive or pack is missing");
+for (const archive of archives) {
+  const slug = archive.match(/^solite-([a-z-]+)\.zip$/)?.[1];
+  assert.ok(packLinks.has(slug), archive);
+  const path = "/packs/" + slug + "/";
+  const html = await checkPage(path, "pack-" + slug);
+  assert.ok(html.includes('href="' + base + "/downloads/" + archive + '"'));
+  const files = unzipSync(await readFile("out/downloads/" + archive));
+  assert.equal(strFromU8(files.LICENSE), license);
+  assert.ok(strFromU8(files["README.txt"]).includes(absolute(path)));
+  const svgs = Object.keys(files).filter((key) => key.endsWith(".svg"));
+  const linkedNames = [...html.matchAll(/href="[^"]*\/icons\/([a-z0-9-]+)\/"/g)].map((m) => m[1]);
+  assert.ok(svgs.length > 0);
+  assert.deepEqual(svgs.sort(), linkedNames.map((name) => "svg/" + name + ".svg").sort(), archive);
+  for (const svg of svgs)
+    assert.deepEqual(Buffer.from(files[svg]), await readFile("node_modules/solite-icons/" + svg));
+  const example = strFromU8(files["Example.tsx"]);
+  const imports = example.match(/import \{ (.+) \} from "solite-icons"/)?.[1].split(", ");
+  assert.ok(imports?.length);
+  for (const entry of imports) {
+    const icon = manifest.icons.find((icon) => icon.component === entry);
+    assert.ok(icon && svgs.includes(icon.file), entry + " missing from " + archive);
+  }
+}
+console.log(
+  "Verified",
+  manifest.count,
+  "icon pages,",
+  archives.length,
+  "packs and their sharing images in",
+  urls.length,
+  "sitemap entries.",
+);

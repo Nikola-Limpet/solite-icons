@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "check:export": "node scripts/check-export.mjs",
+    "postbuild": "npm run check:export",
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "postinstall": "fumadocs-mdx",
@@ -13,10 +15,11 @@
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",
     "@tailwindcss/postcss": "4.2.4",
+    "fflate": "0.8.4",
     "fumadocs-core": "16.17.8",
     "fumadocs-mdx": "15.4.10",
     "fumadocs-ui": "16.17.8",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "solite-icons": "0.2.1",

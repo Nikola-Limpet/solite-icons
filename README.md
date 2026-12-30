@@ -4,17 +4,26 @@
 
 # Solite Icons
 
-Original outline icons. Open by design.
+MIT-licensed outline icons for React and SVG, drawn for retail, restaurants, payments and everyday app controls.
 
 [Documentation](https://solite-icons.nikola33.dev) · [Browse icons](https://solite-icons.nikola33.dev/icons/) · [npm v0.2.1](https://www.npmjs.com/package/solite-icons) · [Releases](https://github.com/Nikola-Limpet/solite-icons/releases) · [MIT license](LICENSE)
 
-Original SVG outline icons for dashboards, commerce, developer tools, media, accessibility, and everyday app controls. Open source and MIT licensed, with React components and standalone SVGs.
+The [published release](https://www.npmjs.com/package/solite-icons) includes **253 icons** with TypeScript declarations, individual SVGs and a sprite. Each icon uses a 24 × 24 grid, a 1.75px stroke and `currentColor`. No stylesheet, icon font or remote service is required.
 
-This checkout contains the unpublished **0.3.0 release candidate with 553 icons**, including 300 additions. The published npm version remains **0.2.1 with 253 icons**. The provider, lazy renderer, metadata helpers, and `nonScalingStroke` documented below require the local candidate. See [local candidate preview](#local-candidate-preview) before trying them.
+[![Solite Icons rendered as React components, with shop, coffee, package, payment, and navigation icons](assets/react-preview.png)](https://solite-icons.nikola33.dev/icons/)
 
-Every icon uses a 24 × 24 grid, a 1.75px stroke, rounded caps and joins, and `currentColor`. Use React components or the SVG files directly. No stylesheet, icon font, or external icon service is required.
+## Free SVG packs
 
-![Solite Icons rendered as React components, with shop, coffee, package, payment, and navigation icons](assets/react-preview.png)
+Start with a set of 12 matching icons. Each ZIP includes the SVGs, a React example and the MIT license.
+
+| Pack                                                                         | Examples                                                                                              |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [Point of sale](https://solite-icons.nikola33.dev/packs/point-of-sale/)      | [Cash register](https://solite-icons.nikola33.dev/icons/cash-register/), barcode, refund receipt      |
+| [Restaurant and café](https://solite-icons.nikola33.dev/packs/restaurant/)   | [Coffee](https://solite-icons.nikola33.dev/icons/coffee/), chef hat, table, pickup                    |
+| [Payments and currency](https://solite-icons.nikola33.dev/packs/payments/)   | QR code, [Cambodian riel](https://solite-icons.nikola33.dev/icons/riel/), credit card, payment status |
+| [Inventory and delivery](https://solite-icons.nikola33.dev/packs/inventory/) | [Warehouse](https://solite-icons.nikola33.dev/icons/warehouse/), scanner, package, truck              |
+
+Missing an icon? [Request one](https://github.com/Nikola-Limpet/solite-icons/issues/new?title=Icon%20request%3A%20) and describe the screen or action it would represent. [Contributions are welcome](https://solite-icons.nikola33.dev/contributing/).
 
 ## Install
 
@@ -31,6 +40,8 @@ bun add solite-icons
 These commands install the published 0.2.1 release. Keep the resulting lockfile. To pin it explicitly, install `solite-icons@0.2.1`. The package includes built JavaScript and types, so installation does not run a build in your project.
 
 React components need React 18.2 or React 19. Install React if your project does not already use it. React is an optional peer dependency, so projects using only SVGs or raw geometry do not need it.
+
+> This checkout contains the unpublished **0.3.0 release candidate with 553 icons**, including 300 additions. The published npm version remains **0.2.1 with 253 icons**. The provider, lazy renderer, metadata helpers, and `nonScalingStroke` documented below require the local candidate. See [local candidate preview](#local-candidate-preview) before trying them.
 
 ## Historical 0.2.1 bundle benchmark
 
