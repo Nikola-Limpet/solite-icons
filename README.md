@@ -12,6 +12,8 @@ The [published release](https://www.npmjs.com/package/solite-icons) includes **2
 
 [![Solite Icons rendered as React components, with shop, coffee, package, payment, and navigation icons](assets/react-preview.png)](https://solite-icons.nikola33.dev/icons/)
 
+[Try the offline café checkout](https://solite-icons.nikola33.dev/checkout/) to see the receipt, Cambodian riel and payment states together. The example is a single HTML file with all seven SVGs and the MIT license included.
+
 ## Free SVG packs
 
 Start with a set of 12 matching icons. Each ZIP includes the SVGs, a React example and the MIT license.

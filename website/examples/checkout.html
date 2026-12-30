@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <title>Café checkout example · Solite Icons</title>
+    <!-- license -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #fff;
+        --ink: #172133;
+        --muted: #536175;
+        --line: #d7dfec;
+        --blue: #2057cc;
+        --surface: #f1f6ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--surface);
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        margin: 0;
+        padding: 24px 16px;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 460px;
+        margin: auto;
+      }
+      fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+        min-width: 0;
+      }
+      legend {
+        padding: 0;
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .switch {
+        display: flex;
+        gap: 6px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 7px;
+        min-height: 42px;
+        font-size: 13px;
+        cursor: pointer;
+        flex: 1;
+      }
+      label:has(:checked) {
+        border-color: var(--blue);
+        color: var(--blue);
+        font-weight: 650;
+      }
+      label:has(:focus-visible) {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      input {
+        margin: 0;
+        accent-color: var(--blue);
+      }
+      article {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+        padding: 20px;
+        margin-top: 18px;
+      }
+      header,
+      .row,
+      .item,
+      .state {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px dashed var(--line);
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      small,
+      footer {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+      }
+      header svg {
+        color: var(--blue);
+        width: 24px;
+        height: 24px;
+      }
+      .row {
+        margin: 12px 0;
+      }
+      .row svg {
+        color: var(--muted);
+      }
+      .total {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        font-size: 17px;
+        font-weight: 650;
+      }
+      .state {
+        padding: 12px;
+        margin: 18px 0 0;
+        border: 1px solid currentColor;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #80520b;
+      }
+      .paid,
+      .failed {
+        display: none;
+      }
+      main:has(#paid:checked) .pending,
+      main:has(#failed:checked) .pending {
+        display: none;
+      }
+      main:has(#paid:checked) .paid {
+        display: flex;
+        color: #127044;
+      }
+      main:has(#failed:checked) .failed {
+        display: flex;
+        color: #b43136;
+      }
+      footer {
+        text-align: center;
+        margin-top: 14px;
+      }
+      @media (max-width: 400px) {
+        body {
+          padding: 16px 10px;
+          font-size: 14px;
+        }
+        article {
+          padding: 14px;
+        }
+        label {
+          font-size: 12px;
+          gap: 4px;
+        }
+        h1,
+        .total {
+          font-size: 15px;
+        }
+        .item {
+          gap: 6px;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #202226;
+          --ink: #f5f7fb;
+          --muted: #b5bdcb;
+          --line: #485265;
+          --blue: #94b8ff;
+          --surface: #17181b;
+        }
+        .state {
+          color: #ffd48b;
+        }
+        main:has(#paid:checked) .paid {
+          color: #7ce8b6;
+        }
+        main:has(#failed:checked) .failed {
+          color: #ffaaa5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <fieldset>
+        <legend>Preview a payment state</legend>
+        <div class="switch">
+          <label><input type="radio" name="state" checked /> Pending</label>
+          <label><input type="radio" name="state" id="paid" /> Paid</label>
+          <label><input type="radio" name="state" id="failed" /> Failed</label>
+        </div>
+      </fieldset>
+      <article>
+        <header>
+          <h1 class="item">{{receipt}} Café order</h1>
+          <small>Ticket #024</small>
+        </header>
+        <div class="row">
+          <span class="item">{{coffee}} Iced coffee</span><span>8,000 KHR</span>
+        </div>
+        <div class="row">
+          <span class="item">{{bread}} Butter toast</span><span>4,000 KHR</span>
+        </div>
+        <div class="row total"><span class="item">{{riel}} Total</span><span>12,000 KHR</span></div>
+        <div role="status" aria-atomic="true">
+          <p class="state pending">{{payment-pending}} Waiting for payment</p>
+          <p class="state paid">{{payment-check}} Payment received</p>
+          <p class="state failed">{{payment-failed}} Payment failed</p>
+        </div>
+      </article>
+      <footer>Solite Icons · Demo only · No payments are processed</footer>
+    </main>
+  </body>
+</html>

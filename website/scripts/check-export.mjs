@@ -44,6 +44,32 @@ for (const { name, component } of manifest.icons) {
 }
 
 const license = await readFile("node_modules/solite-icons/LICENSE", "utf8");
+const receipt = await text("examples/checkout.html");
+const checkout = await text("checkout/index.html");
+assert.ok(urls.includes(absolute("/checkout/")));
+assert.ok(checkout.includes('href="' + base + '/examples/checkout.html"'));
+assert.ok(checkout.includes('src="' + base + '/examples/checkout.html"'));
+assert.ok(receipt.includes(license));
+assert.ok(receipt.includes("Solite Icons v" + manifest.version));
+assert.doesNotMatch(
+  receipt,
+  /{{|<script|<link |<img |\ssrc=/i,
+  "The receipt must work as one offline file",
+);
+for (const icon of [
+  "receipt",
+  "coffee",
+  "bread",
+  "riel",
+  "payment-pending",
+  "payment-check",
+  "payment-failed",
+]) {
+  const original = await text("svg/" + icon + ".svg");
+  const drawing = original.slice(original.indexOf(">") + 1).trim();
+  assert.ok(receipt.includes(drawing), "Incorrect drawing for " + icon);
+}
+
 const archives = await readdir("out/downloads");
 const index = await text("packs/index.html");
 const packLinks = new Set(

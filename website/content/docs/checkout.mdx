@@ -1,0 +1,44 @@
+---
+title: Offline checkout icons
+description: Try a café receipt with Cambodian riel prices and three payment states. Download the example as a single HTML file with its SVGs built in.
+icon: code
+---
+
+<CheckoutExample />
+
+Switch between **Pending**, **Paid** and **Failed**. Each state has a distinct drawing and a text label, so a cashier can tell them apart on a monochrome display. The receipt keeps KHR next to every price, even when the [riel icon](/icons/riel/) is visible.
+
+## Run it offline
+
+Download the HTML file, disconnect from the network and open it in a browser. The seven drawings, CSS and MIT notice are inside the file. It needs no JavaScript, network requests, web fonts or build tools. The controls simulate the interface only. A real register must get payment status from its payment system.
+
+The sample combines the [restaurant](/packs/restaurant/), [point-of-sale](/packs/point-of-sale/) and [payments](/packs/payments/) packs. Open the file in a text editor to reuse the inline SVGs.
+
+## Use the same states in React
+
+[Install Solite Icons](/installation) and pass your application's current status to this component. The text communicates the payment state, so the adjacent drawing stays decorative. Keep the status region mounted when the payment changes.
+
+```tsx
+import { PaymentCheckIcon, PaymentFailedIcon, PaymentPendingIcon } from "solite-icons";
+
+const states = {
+  pending: { Icon: PaymentPendingIcon, label: "Waiting for payment" },
+  paid: { Icon: PaymentCheckIcon, label: "Payment received" },
+  failed: { Icon: PaymentFailedIcon, label: "Payment failed" },
+};
+
+export function PaymentStatus({ state }: { state: keyof typeof states }) {
+  const { Icon, label } = states[state];
+  return (
+    <span role="status" aria-atomic="true">
+      <Icon size={20} /> {label}
+    </span>
+  );
+}
+```
+
+## Where the drawings came from
+
+The [first Solite Icons manifest](https://github.com/Nikola-Limpet/solite-icons/blob/6034053bcbd847da27ddbb81f38c71c59296c459/manifest.json) records 229 icons extracted from Solite POS. The [0.2.1 release](https://github.com/Nikola-Limpet/solite-icons/releases/tag/v0.2.1) brought the collection to 253. This receipt is a standalone example built with those published icons. The [release history](/releases#early-package-usage) links to the original npm download records.
+
+[Browse the SVGs](/icons/) or [suggest an icon for another workflow](https://github.com/Nikola-Limpet/solite-icons/issues/new?title=Icon%20request%3A%20).
