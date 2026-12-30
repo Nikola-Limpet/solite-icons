@@ -3,6 +3,7 @@ import type { MDXComponents } from "mdx/types";
 import { PackLinks, IconDirectory } from "./icon-specimen";
 import { packs } from "../lib/packs";
 import { CheckoutExample } from "./checkout-example";
+import { PaymentInstall } from "./payment-install";
 import { IconifyDownloads } from "./iconify-downloads";
 import { IconPlayground } from "./icon-playground";
 import { IconBrowser } from "./icon-browser";
@@ -16,6 +17,7 @@ export function getMDXComponents(components?: MDXComponents) {
     IconBrowser,
     IconDirectory,
     IconifyDownloads,
+    PaymentInstall,
     ExampleBoard,
     PackIndex: () => <PackLinks items={packs} />,
     DocsIntro,

@@ -42,7 +42,7 @@ export async function writeIconifySets(root, output) {
           spdx: "MIT",
           url: "https://github.com/Nikola-Limpet/solite-icons/blob/main/LICENSE",
         },
-        samples,
+        samples: samples.filter((name) => selected.has(name)),
         height: 24,
         palette: false,
       },

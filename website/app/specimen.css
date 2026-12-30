@@ -450,3 +450,27 @@
     font-size: 16px;
   }
 }
+.payment-preview {
+  display: grid;
+  justify-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #fff;
+}
+.dark .payment-preview {
+  background: #0a0a0a;
+}
+.payment-preview img {
+  width: min(100%, 480px);
+  height: auto;
+}
+.payment-preview figcaption {
+  padding: 12px;
+  width: 100%;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-fd-muted-foreground);
+  border-top: 1px solid var(--line);
+  background: var(--color-fd-muted);
+}

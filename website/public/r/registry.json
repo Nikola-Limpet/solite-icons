@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "solite-icons",
+  "homepage": "https://solite-icons.nikola33.dev/",
+  "items": [
+    {
+      "name": "solite-payments",
+      "title": "Solite payment methods and status",
+      "description": "An accessible payment method picker and status badge with original Solite icons for cash, card, QR code, bank transfer and wallet.",
+      "type": "registry:component",
+      "dependencies": ["solite-icons@0.2.1"],
+      "registryDependencies": ["field", "radio-group", "badge"],
+      "files": [{ "path": "registry/solite-payments.tsx", "type": "registry:component" }],
+      "docs": "Import PaymentMethodPicker and PaymentStatusBadge from your components directory. See https://solite-icons.nikola33.dev/payment-methods/ for examples. This UI does not process payments."
+    }
+  ]
+}

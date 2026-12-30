@@ -123,3 +123,17 @@ The documentation at `/checkout/` previews the same file it offers for download.
 The asset sync step generates `public/iconify/solite.json` and one JSON file per pack from the installed package. Keep the full collection and subsets on the same `solite` prefix. Use the files as local collections with Iconify. The export check reconstructs each SVG from its JSON body and verifies the license and pack membership. The release being served comes from the website lockfile.
 
 Production builds can set `INDEXNOW_KEY` to a site-specific 32-character lowercase hex string. The build places its plain-text verification file at the root of the host. Keep the value outside Git. Builds do not send any search submissions.
+
+## Payment starter and shadcn registry
+
+The root `registry.json` describes `registry/solite-payments.tsx`. To rebuild the two public JSON files from the repository root, run these commands.
+
+```sh
+npx shadcn@latest registry validate ./registry.json
+npx shadcn@latest build registry.json -o website/public/r
+npx oxfmt --write website/public/r
+```
+
+The docs page, source view and starter archive all read the built registry item. The source test checks the item against the root component. The starter uses the released package even in a candidate docs build. Its project files are in `examples/payment-starter`. The export step adds the payment component and license when assembling the ZIP. Extract the ZIP into an empty directory before running `npm install` and `npm run build`.
+
+The starter uses shadcn/ui’s Base UI Nova preset. Keep its license with the primitives. The two payment preview PNGs in `public/examples` show the installed picker with Card selected, order #024 and a pending badge inside a 480px wide container with 24px padding, rendered at twice that resolution.

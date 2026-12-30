@@ -67,7 +67,7 @@ export function IconifySetup({
     <div className="not-prose solite-setup">
       <div className="setup-choices">
         <label>
-          Collection
+          <span>Collection</span>
           <select value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
             {choices.map((item, index) => (
               <option key={item.file} value={index}>
@@ -77,7 +77,7 @@ export function IconifySetup({
           </select>
         </label>
         <label>
-          Framework
+          <span>Framework</span>
           <select value={language} onChange={(event) => setLanguage(Number(event.target.value))}>
             {frameworks.map((item, index) => (
               <option key={item.pkg} value={index}>

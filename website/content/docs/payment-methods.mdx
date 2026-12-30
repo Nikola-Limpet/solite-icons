@@ -1,0 +1,53 @@
+---
+title: Payment method picker for shadcn/ui
+description: Add cash, card, QR code, bank transfer and wallet options to a React checkout. Includes a payment status badge and a working Vite starter.
+icon: code
+---
+
+<PaymentInstall />
+
+## Start a new project
+
+Unzip the starter and open the folder containing `package.json`. Use Node.js 22.12 or a newer supported release.
+
+```bash
+npm install
+npm run dev
+```
+
+Open Vite’s local URL. Select a method with the arrow keys, then try **Pending**, **Paid** and **Failed**. Each status has a text label and its own drawing. The demo simulates the interface. It collects no payment details and processes no payments.
+
+## Add it to an existing app
+
+Run the command above from the root of a configured shadcn project. It installs `solite-icons@0.2.1`, adds the field, radio group and badge primitives, and places `solite-payments.tsx` in your components directory. Append `--dry-run` to inspect the proposed changes first. Adjust the import below to your project’s component alias.
+
+```tsx
+import {
+  PaymentMethodPicker,
+  PaymentStatusBadge,
+  type PaymentStatus,
+} from "@/components/solite-payments";
+
+export function Checkout({ status }: { status: PaymentStatus }) {
+  return (
+    <div className="flex flex-col gap-6">
+      <PaymentMethodPicker
+        name="method"
+        methods={["cash", "card", "qr", "wallet"]}
+        defaultValue="card"
+        labels={{ qr: "Scan a QR code" }}
+        required
+      />
+      <PaymentStatusBadge status={status} />
+    </div>
+  );
+}
+```
+
+Place `Checkout` inside your form. Read the choice with `new FormData(form).get("method")`. For a controlled picker, pass `value` and `onValueChange` instead of `defaultValue`. Available method IDs are `cash`, `card`, `qr`, `transfer` and `wallet`.
+
+## Display the result
+
+Keep the badge mounted and update its `status` from your payment system. It accepts `pending`, `paid` or `failed`. Use the optional `label` prop to translate the status, and `legend` and `labels` to translate the picker.
+
+If you only need the drawings, get the [12 payments SVGs](/packs/payments/) or try the [offline café receipt](/checkout/). The [MIT license](/license/) covers the Solite components and drawings. The starter includes the shadcn/ui license too.

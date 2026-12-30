@@ -57,6 +57,12 @@ export default async function Page(props: Props) {
             {pack.icons.length} SVGs · React example · <Link href="/license/">MIT license</Link>
           </span>
         </div>
+        {(pack.slug === "payments" || pack.slug === "point-of-sale") && (
+          <p className="mb-5">
+            <Link href="/payment-methods/">Get the React payment picker and status badge</Link> with
+            a Vite starter or a single shadcn command.
+          </p>
+        )}
         <IconLinks names={pack.icons} />
         <section>
           <h2>In an interface</h2>

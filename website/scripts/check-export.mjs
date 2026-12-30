@@ -99,6 +99,30 @@ for (const icon of [
   assert.ok(receipt.includes(drawing), "Incorrect drawing for " + icon);
 }
 
+const paymentGuide = await text("payment-methods/index.html");
+assert.ok(urls.includes(absolute("/payment-methods/")));
+assert.ok(paymentGuide.includes("npx shadcn@latest add " + absolute("/r/solite-payments.json")));
+assert.ok(paymentGuide.includes('href="' + base + '/starters/solite-payments.zip"'));
+const item = JSON.parse(await text("r/solite-payments.json"));
+const starter = unzipSync(await readFile("out/starters/solite-payments.zip"));
+const starterPkg = JSON.parse(strFromU8(starter["package.json"]));
+assert.equal(strFromU8(starter.LICENSE), license);
+assert.match(strFromU8(starter["LICENSE-shadcn.md"]), /Copyright .* shadcn/);
+assert.equal(strFromU8(starter["src/components/solite-payments.tsx"]), item.files[0].content);
+assert.deepEqual(item.dependencies, ["solite-icons@" + starterPkg.dependencies["solite-icons"]]);
+for (const primitive of item.registryDependencies) {
+  assert.ok(starter["src/components/ui/" + primitive + ".tsx"]);
+}
+for (const name of [
+  "src/main.tsx",
+  "src/index.css",
+  "index.html",
+  "vite.config.ts",
+  "tsconfig.json",
+]) {
+  assert.ok(starter[name], "Missing file in payment starter: " + name);
+}
+
 const archives = await readdir("out/downloads");
 const index = await text("packs/index.html");
 const packLinks = new Set(

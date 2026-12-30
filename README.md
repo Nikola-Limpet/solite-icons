@@ -12,6 +12,12 @@ The [published release](https://www.npmjs.com/package/solite-icons) includes **2
 
 [![Solite Icons rendered as React components, with shop, coffee, package, payment, and navigation icons](assets/react-preview.png)](https://solite-icons.nikola33.dev/icons/)
 
+**React checkout** · [Try the payment method picker and status badge](https://solite-icons.nikola33.dev/payment-methods/). Download a working Vite project or add both to an existing shadcn app.
+
+```sh
+npx shadcn@latest add https://solite-icons.nikola33.dev/r/solite-payments.json
+```
+
 **Vue, Svelte and React** · [Get the Iconify JSON](https://solite-icons.nikola33.dev/iconify/) and copy an example for your framework. Each collection loads from a local file. Choose all 253 published icons or one of the 12-icon packs.
 
 [Try the offline café checkout](https://solite-icons.nikola33.dev/checkout/) to see the receipt, Cambodian riel and payment states together. The example is a single HTML file with all seven SVGs and the MIT license included.

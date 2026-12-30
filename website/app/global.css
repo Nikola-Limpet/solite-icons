@@ -3,6 +3,7 @@
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
+@source not "../examples/payment-starter";
 :root {
   --color-fd-primary: #2563eb;
   --color-fd-primary-foreground: #fff;
